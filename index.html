@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Assignment 02 - User Information Form</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #edf4ff, #dfefff);
+      min-height: 100vh;
+      padding: 30px 15px;
+      color: #1f2937;
+    }
+
+    .container {
+      max-width: 950px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+      overflow: hidden;
+      border: 1px solid #dbeafe;
+    }
+
+    .header {
+      background: linear-gradient(90deg, #0f3d75, #2563eb);
+      color: white;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .header h1 {
+      font-size: 32px;
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+    }
+
+    .header h2 {
+      font-size: 20px;
+      font-weight: 500;
+      opacity: 0.95;
+    }
+
+    .assignment-info {
+      padding: 22px 28px;
+      background: #f8fbff;
+      border-bottom: 2px solid #e5efff;
+    }
+
+    .assignment-info p {
+      margin: 8px 0;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .assignment-info strong {
+      color: #0f3d75;
+    }
+
+    .form-section {
+      padding: 30px 28px 35px;
+    }
+
+    .form-title {
+      text-align: center;
+      font-size: 28px;
+      color: #0f3d75;
+      margin-bottom: 25px;
+      font-weight: 700;
+    }
+
+    form {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 220px 1fr 220px;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    label {
+      font-size: 18px;
+      font-weight: 600;
+      color: #1e3a8a;
+    }
+
+    .required {
+      color: #dc2626;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.8px solid #bfd4ff;
+      border-radius: 10px;
+      outline: none;
+      font-size: 15px;
+      transition: 0.25s ease;
+      background: #fcfdff;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 70px;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+    }
+
+    .inline-options {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      min-height: 44px;
+    }
+
+    .inline-options label {
+      font-size: 17px;
+      font-weight: 500;
+      color: #111827;
+    }
+
+    .error {
+      color: #dc2626;
+      font-size: 14px;
+      font-weight: 600;
+      min-height: 20px;
+    }
+
+    .button-row {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 26px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      padding: 12px 28px;
+      font-size: 16px;
+      font-weight: 700;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.25s ease;
+    }
+
+    .send-btn {
+      background: linear-gradient(90deg, #0f3d75, #2563eb);
+      color: white;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+    }
+
+    .send-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .clear-btn {
+      background: #eef4ff;
+      color: #0f3d75;
+      border: 1px solid #bfd4ff;
+    }
+
+    .clear-btn:hover {
+      background: #ddeaff;
+    }
+
+    .output-box {
+      max-width: 760px;
+      margin: 35px auto 0;
+      background: linear-gradient(135deg, #eff6ff, #f8fbff);
+      border: 1px solid #cfe0ff;
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.4);
+      display: none;
+    }
+
+    .output-box h3 {
+      color: #0f3d75;
+      margin-bottom: 18px;
+      font-size: 24px;
+      text-align: center;
+    }
+
+    .output-item {
+      margin-bottom: 12px;
+      font-size: 16px;
+      line-height: 1.6;
+      word-break: break-word;
+    }
+
+    .output-item strong {
+      color: #1e3a8a;
+      display: inline-block;
+      min-width: 150px;
+    }
+
+    .footer-note {
+      text-align: center;
+      padding: 0 20px 28px;
+      color: #475569;
+      font-size: 15px;
+    }
+
+    @media (max-width: 850px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .error {
+        margin-top: -6px;
+      }
+
+      .output-item strong {
+        min-width: 120px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Bahria University</h1>
+      <h2>SEN-310 Web Engineering - Assignment 02</h2>
+    </div>
+
+    <div class="assignment-info">
+      <p><strong>Question:</strong> Develop the HTML form shown in the figure and apply JavaScript validations.</p>
+      <p><strong>Requirements:</strong> Validate all fields using client-side validations, phone number must be 11 digits, zip code must be 5 digits, and display all information on the page.</p>
+    </div>
+
+    <div class="form-section">
+      <div class="form-title">User Information Form</div>
+
+      <form id="userForm">
+        <div class="form-row">
+          <label for="name">Name<span class="required">*</span></label>
+          <input type="text" id="name" placeholder="Enter your name" />
+          <div class="error" id="nameError"></div>
+        </div>
+
+        <div class="form-row">
+          <label for="address">Address<span class="required">*</span></label>
+          <textarea id="address" placeholder="Enter your address"></textarea>
+          <div class="error" id="addressError"></div>
+        </div>
+
+        <div class="form-row">
+          <label for="zip">Zip Code<span class="required">*</span></label>
+          <input type="text" id="zip" placeholder="Enter 5-digit zip code" />
+          <div class="error" id="zipError"></div>
+        </div>
+
+        <div class="form-row">
+          <label for="country">Country<span class="required">*</span></label>
+          <select id="country">
+            <option value="">Please select...</option>
+            <option>Pakistan</option>
+            <option>Saudi Arabia</option>
+            <option>UAE</option>
+            <option>Qatar</option>
+            <option>Turkey</option>
+            <option>Germany</option>
+          </select>
+          <div class="error" id="countryError"></div>
+        </div>
+
+        <div class="form-row">
+          <label>Gender<span class="required">*</span></label>
+          <div class="inline-options">
+            <label><input type="radio" name="gender" value="Male" /> Male</label>
+            <label><input type="radio" name="gender" value="Female" /> Female</label>
+          </div>
+          <div class="error" id="genderError"></div>
+        </div>
+
+        <div class="form-row">
+          <label>Preferences<span class="required">*</span></label>
+          <div class="inline-options">
+            <label><input type="checkbox" name="preference" value="Red" /> Red</label>
+            <label><input type="checkbox" name="preference" value="Green" /> Green</label>
+            <label><input type="checkbox" name="preference" value="Blue" /> Blue</label>
+          </div>
+          <div class="error" id="preferencesError"></div>
+        </div>
+
+        <div class="form-row">
+          <label for="phone">Phone<span class="required">*</span></label>
+          <input type="text" id="phone" placeholder="Enter 11-digit phone number" />
+          <div class="error" id="phoneError"></div>
+        </div>
+
+        <div class="form-row">
+          <label for="email">Email<span class="required">*</span></label>
+          <input type="email" id="email" placeholder="Enter your email" />
+          <div class="error" id="emailError"></div>
+        </div>
+
+        <div class="form-row">
+          <label for="password">Password (6-8 characters)<span class="required">*</span></label>
+          <input type="password" id="password" placeholder="Enter password" />
+          <div class="error" id="passwordError"></div>
+        </div>
+
+        <div class="form-row">
+          <label for="verifyPassword">Verify Password<span class="required">*</span></label>
+          <input type="password" id="verifyPassword" placeholder="Re-enter password" />
+          <div class="error" id="verifyPasswordError"></div>
+        </div>
+
+        <div class="button-row">
+          <button type="submit" class="send-btn">SEND</button>
+          <button type="reset" class="clear-btn" id="clearBtn">CLEAR</button>
+        </div>
+      </form>
+
+      <div class="output-box" id="outputBox">
+        <h3>Submitted Information</h3>
+        <div class="output-item"><strong>Name:</strong> <span id="outName"></span></div>
+        <div class="output-item"><strong>Address:</strong> <span id="outAddress"></span></div>
+        <div class="output-item"><strong>Zip Code:</strong> <span id="outZip"></span></div>
+        <div class="output-item"><strong>Country:</strong> <span id="outCountry"></span></div>
+        <div class="output-item"><strong>Gender:</strong> <span id="outGender"></span></div>
+        <div class="output-item"><strong>Preferences:</strong> <span id="outPreferences"></span></div>
+        <div class="output-item"><strong>Phone:</strong> <span id="outPhone"></span></div>
+        <div class="output-item"><strong>Email:</strong> <span id="outEmail"></span></div>
+        <div class="output-item"><strong>Password:</strong> <span id="outPassword"></span></div>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      Prepared for SEN-310 Web Engineering Assignment 02
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById("userForm");
+    const clearBtn = document.getElementById("clearBtn");
+    const outputBox = document.getElementById("outputBox");
+
+    function setError(id, message) {
+      document.getElementById(id).textContent = message;
+    }
+
+    function clearErrors() {
+      const errorFields = [
+        "nameError",
+        "addressError",
+        "zipError",
+        "countryError",
+        "genderError",
+        "preferencesError",
+        "phoneError",
+        "emailError",
+        "passwordError",
+        "verifyPasswordError"
+      ];
+
+      errorFields.forEach(id => setError(id, ""));
+    }
+
+    function getSelectedGender() {
+      const gender = document.querySelector('input[name="gender"]:checked');
+      return gender ? gender.value : "";
+    }
+
+    function getSelectedPreferences() {
+      const preferences = document.querySelectorAll('input[name="preference"]:checked');
+      return Array.from(preferences).map(item => item.value);
+    }
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+      clearErrors();
+
+      const name = document.getElementById("name").value.trim();
+      const address = document.getElementById("address").value.trim();
+      const zip = document.getElementById("zip").value.trim();
+      const country = document.getElementById("country").value;
+      const gender = getSelectedGender();
+      const preferences = getSelectedPreferences();
+      const phone = document.getElementById("phone").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      const verifyPassword = document.getElementById("verifyPassword").value;
+
+      let isValid = true;
+
+      const nameRegex = /^[A-Za-z\s]{3,}$/;
+      const zipRegex = /^\d{5}$/;
+      const phoneRegex = /^\d{11}$/;
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (name === "") {
+        setError("nameError", "Please enter your name!");
+        isValid = false;
+      } else if (!nameRegex.test(name)) {
+        setError("nameError", "Name must contain at least 3 letters and only alphabets.");
+        isValid = false;
+      }
+
+      if (address === "") {
+        setError("addressError", "Please enter your address!");
+        isValid = false;
+      }
+
+      if (zip === "") {
+        setError("zipError", "Please enter zip code!");
+        isValid = false;
+      } else if (!zipRegex.test(zip)) {
+        setError("zipError", "Zip code must be exactly 5 digits.");
+        isValid = false;
+      }
+
+      if (country === "") {
+        setError("countryError", "Please select your country!");
+        isValid = false;
+      }
+
+      if (gender === "") {
+        setError("genderError", "Please select your gender!");
+        isValid = false;
+      }
+
+      if (preferences.length === 0) {
+        setError("preferencesError", "Please select at least one preference!");
+        isValid = false;
+      }
+
+      if (phone === "") {
+        setError("phoneError", "Please enter phone number!");
+        isValid = false;
+      } else if (!phoneRegex.test(phone)) {
+        setError("phoneError", "Phone number must be exactly 11 digits.");
+        isValid = false;
+      }
+
+      if (email === "") {
+        setError("emailError", "Please enter email!");
+        isValid = false;
+      } else if (!emailRegex.test(email)) {
+        setError("emailError", "Please enter a valid email address.");
+        isValid = false;
+      }
+
+      if (password === "") {
+        setError("passwordError", "Please enter password!");
+        isValid = false;
+      } else if (password.length < 6 || password.length > 8) {
+        setError("passwordError", "Password must be between 6 and 8 characters.");
+        isValid = false;
+      }
+
+      if (verifyPassword === "") {
+        setError("verifyPasswordError", "Please verify your password!");
+        isValid = false;
+      } else if (password !== verifyPassword) {
+        setError("verifyPasswordError", "Passwords do not match.");
+        isValid = false;
+      }
+
+      if (isValid) {
+        document.getElementById("outName").textContent = name;
+        document.getElementById("outAddress").textContent = address;
+        document.getElementById("outZip").textContent = zip;
+        document.getElementById("outCountry").textContent = country;
+        document.getElementById("outGender").textContent = gender;
+        document.getElementById("outPreferences").textContent = preferences.join(", ");
+        document.getElementById("outPhone").textContent = phone;
+        document.getElementById("outEmail").textContent = email;
+        document.getElementById("outPassword").textContent = password;
+
+        outputBox.style.display = "block";
+        outputBox.scrollIntoView({ behavior: "smooth" });
+      }
+    });
+
+    clearBtn.addEventListener("click", function() {
+      clearErrors();
+      outputBox.style.display = "none";
+    });
+  </script>
+</body>
+</html>
